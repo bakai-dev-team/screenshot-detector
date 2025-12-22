@@ -13,24 +13,63 @@ npx cap sync
 
 <docgen-index>
 
-* [`echo(...)`](#echo)
+* [`start()`](#start)
+* [`stop()`](#stop)
+* [`isSupported()`](#issupported)
+* [`addListener('screenshotTaken', ...)`](#addlistenerscreenshottaken-)
 
 </docgen-index>
 
 <docgen-api>
 <!--Update the source file JSDoc comments and rerun docgen to update the docs below-->
 
-### echo(...)
+### start()
 
 ```typescript
-echo(options: { value: string; }) => Promise<{ value: string; }>
+start() => Promise<void>
 ```
 
-| Param         | Type                            |
-| ------------- | ------------------------------- |
-| **`options`** | <code>{ value: string; }</code> |
+Начать отслеживание скриншотов
 
-**Returns:** <code>Promise&lt;{ value: string; }&gt;</code>
+--------------------
+
+
+### stop()
+
+```typescript
+stop() => Promise<void>
+```
+
+Остановить отслеживание
+
+--------------------
+
+
+### isSupported()
+
+```typescript
+isSupported() => Promise<{ supported: boolean; }>
+```
+
+Проверка поддержки платформой
+
+**Returns:** <code>Promise&lt;{ supported: boolean; }&gt;</code>
+
+--------------------
+
+
+### addListener('screenshotTaken', ...)
+
+```typescript
+addListener(eventName: 'screenshotTaken', listenerFunc: () => void) => Promise<void>
+```
+
+Событие скриншота
+
+| Param              | Type                           |
+| ------------------ | ------------------------------ |
+| **`eventName`**    | <code>'screenshotTaken'</code> |
+| **`listenerFunc`** | <code>() =&gt; void</code>     |
 
 --------------------
 

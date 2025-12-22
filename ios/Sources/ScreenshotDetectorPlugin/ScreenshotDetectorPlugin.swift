@@ -1,23 +1,55 @@
 import Foundation
 import Capacitor
 
-/**
- * Please read the Capacitor iOS Plugin Development Guide
- * here: https://capacitorjs.com/docs/plugins/ios
- */
 @objc(ScreenshotDetectorPlugin)
-public class ScreenshotDetectorPlugin: CAPPlugin, CAPBridgedPlugin {
-    public let identifier = "ScreenshotDetectorPlugin"
-    public let jsName = "ScreenshotDetector"
-    public let pluginMethods: [CAPPluginMethod] = [
-        CAPPluginMethod(name: "echo", returnType: CAPPluginReturnPromise)
-    ]
-    private let implementation = ScreenshotDetector()
+public class ScreenshotDetectorPlugin: CAPPlugin {
 
-    @objc func echo(_ call: CAPPluginCall) {
-        let value = call.getString("value") ?? ""
-        call.resolve([
-            "value": implementation.echo(value)
-        ])
+    private var isActive = false
+    private var lastEmit: TimeInterval = 0
+    private let debounce: TimeInterval = 1.0
+
+    @objc func start(_ call: CAPPluginCall) {
+        guard !isActive else {
+            call.resolve()
+            return
+        }
+
+        NotificationCenter.default.addObserver(
+            self,
+            selector: #selector(onScreenshot),
+            name: UIApplication.userDidTakeScreenshotNotification,
+            object: nil
+        )
+
+        isActive = true
+        call.resolve()
+    }
+
+    @objc func stop(_ call: CAPPluginCall) {
+        NotificationCenter.default.removeObserver(
+            self,
+            name: UIApplication.userDidTakeScreenshotNotification,
+            object: nil
+        )
+
+        isActive = false
+        call.resolve()
+    }
+
+    @objc func isSupported(_ call: CAPPluginCall) {
+        call.resolve(["supported": true])
+    }
+
+    @objc private func onScreenshot() {
+        let now = Date().timeIntervalSince1970
+        guard now - lastEmit > debounce else { return }
+        lastEmit = now
+
+        notifyListeners("screenshotTaken", data: [:])
+    }
+
+    deinit {
+        NotificationCenter.default.removeObserver(self)
     }
 }
+

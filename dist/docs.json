@@ -1,0 +1,66 @@
+{
+  "api": {
+    "name": "ScreenshotDetectorPlugin",
+    "slug": "screenshotdetectorplugin",
+    "docs": "",
+    "tags": [],
+    "methods": [
+      {
+        "name": "start",
+        "signature": "() => Promise<void>",
+        "parameters": [],
+        "returns": "Promise<void>",
+        "tags": [],
+        "docs": "Начать отслеживание скриншотов",
+        "complexTypes": [],
+        "slug": "start"
+      },
+      {
+        "name": "stop",
+        "signature": "() => Promise<void>",
+        "parameters": [],
+        "returns": "Promise<void>",
+        "tags": [],
+        "docs": "Остановить отслеживание",
+        "complexTypes": [],
+        "slug": "stop"
+      },
+      {
+        "name": "isSupported",
+        "signature": "() => Promise<{ supported: boolean; }>",
+        "parameters": [],
+        "returns": "Promise<{ supported: boolean; }>",
+        "tags": [],
+        "docs": "Проверка поддержки платформой",
+        "complexTypes": [],
+        "slug": "issupported"
+      },
+      {
+        "name": "addListener",
+        "signature": "(eventName: 'screenshotTaken', listenerFunc: () => void) => Promise<void>",
+        "parameters": [
+          {
+            "name": "eventName",
+            "docs": "",
+            "type": "'screenshotTaken'"
+          },
+          {
+            "name": "listenerFunc",
+            "docs": "",
+            "type": "() => void"
+          }
+        ],
+        "returns": "Promise<void>",
+        "tags": [],
+        "docs": "Событие скриншота",
+        "complexTypes": [],
+        "slug": "addlistenerscreenshottaken-"
+      }
+    ],
+    "properties": []
+  },
+  "interfaces": [],
+  "enums": [],
+  "typeAliases": [],
+  "pluginConfigs": []
+}
