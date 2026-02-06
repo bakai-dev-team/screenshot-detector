@@ -1,4 +1,5 @@
 import { WebPlugin } from '@capacitor/core';
+
 import type { ScreenshotDetectorPlugin } from './definitions';
 
 export class ScreenshotDetectorWeb
